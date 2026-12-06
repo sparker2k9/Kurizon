@@ -10,18 +10,24 @@ pub const FLAG: &str = "--developer-single-player";
 pub const NOTICE: &str = "Offline developer session: single-player only; no account features.";
 
 pub fn enabled(tag: &str) -> bool {
-    if std::env::var_os(ENV).as_deref() != Some(std::ffi::OsStr::new("1")) {
-        return false;
-    }
     let native = crate::native_mods::about(tag);
     let base = native
         .as_ref()
         .map(|a| a.base.clone())
         .or_else(|| crate::build_import::about(tag).map(|a| a.base))
         .unwrap_or_else(|| tag.to_owned());
+    let directory = crate::backend::version_dir(&base);
+    // With no Microsoft sign-in configured (KURIZON_MSA_CLIENT_ID), any installed version plays
+    // offline single-player instead of refusing to start.
+    if crate::account::client_id().is_none() {
+        return directory.join(".installed").is_file();
+    }
+    if std::env::var_os(ENV).as_deref() != Some(std::ffi::OsStr::new("1")) {
+        return false;
+    }
     eligible(
         &base,
-        &crate::backend::version_dir(&base),
+        &directory,
         native.as_ref().map(|a| a.kurizon.as_str()),
     )
 }
