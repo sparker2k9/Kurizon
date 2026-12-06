@@ -47,6 +47,46 @@
 - **Your own copy of Minecraft: Java Edition.** Kurizon ships no Minecraft files. It builds them from the game you bought, so install version 26.3 and start it once.
 - **Windows, macOS or Linux:** Windows on x64 or ARM64, macOS 12 or later, Linux on x86-64.
 
+<h2 align="center">Run it from source</h2>
+
+You need **Rust 1.90+**, **JDK 25**, and **your own Minecraft Java 26.3** (installed and launched once) plus the **26.3 server jar**. TLauncher, Prism, MultiMC, Modrinth, ATLauncher, GDLauncher and Dawn installs are auto-detected.
+
+```sh
+git clone https://github.com/sparker2k9/Kurizon.git
+cd Kurizon
+cargo build --release -p kurizon-game -p kurizon-server -p kurizon-prepare
+```
+
+Build the game files from your own copy (never shipped):
+
+```sh
+./target/release/kurizon-prepare --prepare --minecraft-dir ~/.minecraft --server-jar ~/Downloads/server.jar
+./target/release/kurizon-prepare sounds
+```
+
+Play singleplayer, or join a server:
+
+```sh
+./target/release/kurizon-client --render-distance 12
+./target/release/kurizon-client --server 127.0.0.1:25565 --render-distance 12
+```
+
+Old or weak GPU (no Vulkan, broken OpenGL) — force the software (WARP) adapter:
+
+```sh
+KURIZON_GRAPHICS_API=dx12 ./target/release/kurizon-client --render-distance 4
+```
+
+Host a dedicated server:
+
+```sh
+./target/release/kurizon-server --dir my-server init --eula --world survival --seed 12345 --port 25565 --offline --yes
+./target/release/kurizon-server --dir my-server import-resources .local/kurizon-client/26.3
+./target/release/kurizon-server --dir my-server start
+```
+
+On **Windows PowerShell** use `.\target\release\kurizon-client.exe`, `$env:KURIZON_GRAPHICS_API='dx12'`, and `--minecraft-dir "$env:APPDATA\.minecraft"`.
+
 <h2 align="center">Made by the Kurizon Team</h2>
 
 <table align="center">
