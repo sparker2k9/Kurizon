@@ -51,24 +51,41 @@
 
 You need **Rust 1.90+**, **JDK 25**, and **your own Minecraft Java 26.3** (installed and launched once) plus the **26.3 server jar**. TLauncher, Prism, MultiMC, Modrinth, ATLauncher, GDLauncher and Dawn installs are auto-detected.
 
+**1. Clone and build** (client, server, prepare, and the launcher):
+
 ```sh
 git clone https://github.com/sparker2k9/Kurizon.git
 cd Kurizon
 cargo build --release -p kurizon-game -p kurizon-server -p kurizon-prepare
+cargo build --release --manifest-path launcher/Cargo.toml
 ```
 
-Build the game files from your own copy (never shipped):
+**2. Build the game files from your own copy** (never shipped):
 
 ```sh
 ./target/release/kurizon-prepare --prepare --minecraft-dir ~/.minecraft --server-jar ~/Downloads/server.jar
 ./target/release/kurizon-prepare sounds
 ```
 
-Play singleplayer, or join a server:
+**3. Start the dedicated server:**
+
+```sh
+./target/release/kurizon-server --dir my-server init --eula --world survival --seed 12345 --port 25565 --offline --yes
+./target/release/kurizon-server --dir my-server import-resources .local/kurizon-client/26.3
+./target/release/kurizon-server --dir my-server start
+```
+
+**4. Play the client** (singleplayer, or join the server):
 
 ```sh
 ./target/release/kurizon-client --render-distance 12
 ./target/release/kurizon-client --server 127.0.0.1:25565 --render-distance 12
+```
+
+**5. Or use the launcher** (detects your Minecraft, prepares, and launches; with no Microsoft sign-in configured it runs offline single-player):
+
+```sh
+./launcher/target/release/kurizon-launcher
 ```
 
 Old or weak GPU (no Vulkan, broken OpenGL) — force the software (WARP) adapter:
@@ -77,15 +94,7 @@ Old or weak GPU (no Vulkan, broken OpenGL) — force the software (WARP) adapter
 KURIZON_GRAPHICS_API=dx12 ./target/release/kurizon-client --render-distance 4
 ```
 
-Host a dedicated server:
-
-```sh
-./target/release/kurizon-server --dir my-server init --eula --world survival --seed 12345 --port 25565 --offline --yes
-./target/release/kurizon-server --dir my-server import-resources .local/kurizon-client/26.3
-./target/release/kurizon-server --dir my-server start
-```
-
-On **Windows PowerShell** use `.\target\release\kurizon-client.exe`, `$env:KURIZON_GRAPHICS_API='dx12'`, and `--minecraft-dir "$env:APPDATA\.minecraft"`.
+On **Windows PowerShell** use `.\target\release\kurizon-client.exe`, `.\launcher\target\release\kurizon-launcher.exe`, `$env:KURIZON_GRAPHICS_API='dx12'`, and `--minecraft-dir "$env:APPDATA\.minecraft"`.
 
 <h2 align="center">Made by the Kurizon Team</h2>
 
