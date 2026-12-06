@@ -1,7 +1,7 @@
 //! Where the player's own Minecraft files are: the folder they chose, the official launcher's,
 //! or another launcher's (Prism Launcher, MultiMC, Modrinth App, ATLauncher, GDLauncher, Dawn
 //! Client), #434.
-//! horizon-prepare reads the official launcher's layout and pins the version JSON's own sha1, so
+//! kurizon-prepare reads the official launcher's layout and pins the version JSON's own sha1, so
 //! files found elsewhere are linked into that layout in the launcher's data folder, with the
 //! pinned version JSON from Mojang when the other launcher keeps its own rewrite of it.
 
@@ -56,12 +56,12 @@ pub struct Found {
     pub base: PathBuf,
     /// The client jar, checked against the pin.
     pub client: PathBuf,
-    /// The launcher's version JSON when it is one Horizon pins.
+    /// The launcher's version JSON when it is one Kurizon pins.
     pub manifest: Option<PathBuf>,
 }
 
 impl Found {
-    /// Whether `base` is in the official launcher's layout, so horizon-prepare reads it as is.
+    /// Whether `base` is in the official launcher's layout, so kurizon-prepare reads it as is.
     fn official_layout(&self, version: &str) -> bool {
         let dir = self.base.join("versions").join(version);
         self.client == dir.join(format!("{version}.jar"))
@@ -258,7 +258,7 @@ fn dawn_root(dir: &Path) -> Option<PathBuf> {
         .map(Path::to_path_buf)
 }
 
-/// The launcher whose tree `path` is inside, when its folder name is one Horizon knows, so the
+/// The launcher whose tree `path` is inside, when its folder name is one Kurizon knows, so the
 /// not-found message can name it (#693).
 fn launcher_of(path: &Path) -> Option<&'static str> {
     path.ancestors()
@@ -273,6 +273,33 @@ fn launcher_of(path: &Path) -> Option<&'static str> {
             ".dawn" | "dawn" => Some("Dawn Client"),
             _ => None,
         })
+}
+
+/// Whether `manifest` is TLauncher's in-place rewrite of the pinned version's JSON. TLauncher
+/// keeps the same client jar and Java version but rewrites the file (so its sha1 is one Kurizon
+/// never pins) and downloads `-mojang`-suffixed LWJGL libraries that its JSON names. It leaves
+/// `TLauncherAdditional.json` beside the JSON and `TLauncher*.exe` in the game folder. The rewrite
+/// is accepted as it is (the caller already checked the client jar against the pin), so the folder
+/// is used directly instead of fetching Mojang's JSON, whose plain LWJGL names differ.
+fn tlauncher_manifest(base: &Path, manifest: &Path, version: &str) -> bool {
+    let beside =
+        manifest.parent().is_some_and(|dir| dir.join("TLauncherAdditional.json").is_file());
+    let exe = fs::read_dir(base)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .any(|entry| {
+            let name = entry.file_name();
+            let name = name.to_string_lossy();
+            name.starts_with("TLauncher") && name.ends_with(".exe")
+        });
+    if !(beside || exe) {
+        return false;
+    }
+    fs::read_to_string(manifest)
+        .ok()
+        .and_then(|text| serde_json::from_str::<Value>(&text).ok())
+        .is_some_and(|json| json["id"].as_str() == Some(version))
 }
 
 /// The pinned version in one launcher folder, or what the folder lacks. The folder holding
@@ -299,7 +326,9 @@ pub fn find(dir: &Path, pins: &Pins) -> Result<Found, String> {
                 continue;
             }
             let manifest = base.join(format!("versions/{v}/{v}.json"));
-            let manifest = pins.manifest_accepted(&manifest).then_some(manifest);
+            let manifest =
+                (pins.manifest_accepted(&manifest) || tlauncher_manifest(&base, &manifest, v))
+                    .then_some(manifest);
             return Ok(Found {
                 base,
                 client,
@@ -315,7 +344,7 @@ pub fn find(dir: &Path, pins: &Pins) -> Result<Found, String> {
         .find(|file| file.is_file());
     Err(match (other, listed) {
         (Some(jar), _) => format!(
-            "{} is not the {v} release Horizon was made for",
+            "{} is not the {v} release Kurizon was made for",
             jar.strip_prefix(dir).unwrap_or(&jar).display()
         ),
         (None, Some(file)) => format!(
@@ -332,10 +361,10 @@ pub fn find(dir: &Path, pins: &Pins) -> Result<Found, String> {
 
 /// The error when no folder has the pinned version: every folder looked in with what it
 /// lacks, and what the player can do about it (#419, #693). When the chosen folder is inside a
-/// launcher Horizon knows, the advice names it: a Prism or MultiMC instance downloads the game
+/// launcher Kurizon knows, the advice names it: a Prism or MultiMC instance downloads the game
 /// only when it is launched once.
 pub fn not_found(version: &str, checked: &[(PathBuf, String)], chosen: &Path) -> String {
-    let mut text = format!("Minecraft {version} was not found. Horizon looked in:");
+    let mut text = format!("Minecraft {version} was not found. Kurizon looked in:");
     for (dir, missing) in checked {
         text += &format!("\n  {} ({missing})", dir.display());
     }
@@ -373,12 +402,12 @@ pub enum Resolved {
 
 /// The library missing from `found`, when its version file is the pinned one and lists one its
 /// `libraries` lack and that isn't already imported, checksum-valid, into `imported` (Prepare
-/// keeps such a copy, so the folder still prepares offline). A folder whose version file Horizon
+/// keeps such a copy, so the folder still prepares offline). A folder whose version file Kurizon
 /// can't read here (another launcher's rewrite, fetched from Mojang later) is kept, as before:
 /// the import names what it lacks.
 fn missing_library(found: &Found, imported: &Path) -> Option<PathBuf> {
     let manifest = found.manifest.as_ref()?;
-    horizon_platform::prepare::artifacts::missing_library(
+    kurizon_platform::prepare::artifacts::missing_library(
         &found.base.join("libraries"),
         manifest,
         Some(imported),
@@ -498,7 +527,7 @@ pub(crate) fn fetch_checked(fetch: Fetch, url: &str, sha1: &str) -> Result<Vec<u
     let body = fetch(url)?;
     match sha1_hex(&body) {
         actual if actual == sha1 => Ok(body),
-        actual => Err(format!("is not the one Horizon pins (sha1 {actual})")),
+        actual => Err(format!("is not the one Kurizon pins (sha1 {actual})")),
     }
 }
 

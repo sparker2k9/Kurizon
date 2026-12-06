@@ -4,7 +4,7 @@ use super::*;
 impl Launcher {
     /// After a native crash with no report (`backend::native_crash_exit`): when the game's output
     /// ends while its Vulkan or OpenGL renderer started, a crash in the graphics driver
-    /// (arismoko/horizon#746, #18291), switches the game to `backend::start_crash_fallback`
+    /// (arismoko/kurizon#746, #18291), switches the game to `backend::start_crash_fallback`
     /// (DirectX 12 on Windows, OpenGL after Vulkan on Linux; only where the crashed run left the
     /// graphics API on Auto, `backend::switch_after_start_crash`). The crashed API's label and the
     /// new one's when it did.
@@ -20,13 +20,13 @@ impl Launcher {
         match backend::switch_after_start_crash(&run_home, &game_home, api, build) {
             Ok(switched) => switched.then_some((crashed.label(), label)),
             Err(e) => {
-                eprintln!("Horizon launcher: could not switch to {label}: {e}");
+                eprintln!("Kurizon launcher: could not switch to {label}: {e}");
                 None
             }
         }
     }
 
-    /// The version Play starts. A Horizon instance with a missing pin has no playable build.
+    /// The version Play starts. A Kurizon instance with a missing pin has no playable build.
     pub(crate) fn selected(&self) -> Option<&String> {
         match self.selected_instance().filter(|i| i.java.is_none()) {
             Some(instance) => self.version_of(instance),
@@ -34,9 +34,9 @@ impl Launcher {
         }
     }
 
-    /// The launcher's default resolution for screens that need a Horizon build without an instance.
+    /// The launcher's default resolution for screens that need a Kurizon build without an instance.
     pub(crate) fn launcher_version(&self) -> Option<&String> {
-        let version = horizon_launcher::nightly::latest_for(
+        let version = kurizon_launcher::nightly::latest_for(
             instances::Channel::Nightly,
             &self.installed,
             self.settings.selected.as_deref(),
@@ -136,7 +136,7 @@ impl Launcher {
                 return;
             }
             // Home's Stable update: one press, even when `nightly` moved on since the offer.
-            let (done, result) = horizon_launcher::nightly::install_stable(
+            let (done, result) = kurizon_launcher::nightly::install_stable(
                 release,
                 backend::releases_from_network,
                 |list, next| {
@@ -307,12 +307,12 @@ impl Launcher {
             return false;
         }
         self.prepare_tag = Some(tag.clone());
-        horizon_launcher::mojang::CANCEL.store(false, Ordering::Relaxed);
+        kurizon_launcher::mojang::CANCEL.store(false, Ordering::Relaxed);
         let minecraft = self
             .settings
             .minecraft_dir
             .clone()
-            .unwrap_or_else(|| horizon_platform::prepare::artifacts::minecraft_dir(None));
+            .unwrap_or_else(|| kurizon_platform::prepare::artifacts::minecraft_dir(None));
         self.prepare_log.clear();
         self.prepare_error = None;
         self.prepare_fix = None;
@@ -369,8 +369,8 @@ impl Launcher {
             }
         };
         if instance.java.is_some() {
-            // Mojang's game: no Horizon version or preparation, only no game already running.
-            // It joins a server; a friend's code and opening a world are Horizon's.
+            // Mojang's game: no Kurizon version or preparation, only no game already running.
+            // It joins a server; a friend's code and opening a world are Kurizon's.
             self.joining = None;
             let server = self
                 .quick_play
@@ -430,7 +430,7 @@ impl Launcher {
                 cmd.envs(vars.iter().map(|(k, v)| (k, v)));
                 let launch = &instance.launch;
                 Ok((
-                    horizon_launcher::launch::wrap_stoppable(cmd, launch, &stop)?,
+                    kurizon_launcher::launch::wrap_stoppable(cmd, launch, &stop)?,
                     vars,
                 ))
             });
@@ -456,7 +456,7 @@ impl Launcher {
     /// ([`Self::pre_launch_stoppable`]) when Windows runs a pre-launch command.
     pub(crate) fn pre_launch_stop_for(
         &mut self,
-        launch: &horizon_launcher::launch::Launch,
+        launch: &kurizon_launcher::launch::Launch,
     ) -> std::sync::Arc<std::sync::atomic::AtomicBool> {
         let stop = std::sync::Arc::default();
         self.pre_launch_stop = (cfg!(windows) && !launch.pre_launch.trim().is_empty())
@@ -484,7 +484,7 @@ impl Launcher {
     }
 
     /// Whether the selected instance's version can start now, from a shortcut (a server's Join,
-    /// a world's Play, a friend's code): Horizon's only, never a Java instance.
+    /// a world's Play, a friend's code): Kurizon's only, never a Java instance.
     pub(crate) fn can_start_selected(&self) -> bool {
         self.selected_instance().is_none_or(|i| i.java.is_none())
             && self.selected().is_some_and(|tag| self.can_start(tag))
@@ -547,7 +547,7 @@ impl Launcher {
             return false;
         }
         self.settings_save_error.get_or_insert_with(|| {
-            tr("Retry saving the instance settings before playing Horizon.").into()
+            tr("Retry saving the instance settings before playing Kurizon.").into()
         });
         true
     }
@@ -628,7 +628,7 @@ impl Launcher {
                 }
             }
             say("reading the sign-in", tr("Reading the sign-in…"));
-            let session = if horizon_launcher::developer_offline::enabled(&tag) {
+            let session = if kurizon_launcher::developer_offline::enabled(&tag) {
                 Ok(None)
             } else {
                 account::session_for_game(&backend::game_home()).map(Some)
@@ -735,7 +735,7 @@ impl Launcher {
         self.cancel_sign_in();
         // The code page offers a private window: find the default browser meanwhile.
         std::thread::spawn(|| {
-            horizon_launcher::private_window::detected();
+            kurizon_launcher::private_window::detected();
         });
         self.sign_in = Some(match &target {
             Some(account) => SignIn::start_for(account.clone()),

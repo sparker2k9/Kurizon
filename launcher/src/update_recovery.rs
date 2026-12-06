@@ -17,19 +17,19 @@ mod tests {
     #[test]
     fn package_roots_are_matched_as_path_components() {
         for path in [
-            "/usr/bin/horizon-launcher",
-            "/nix/store/hash-horizon/bin/horizon-launcher",
-            "/app/bin/horizon-launcher",
+            "/usr/bin/kurizon-launcher",
+            "/nix/store/hash-kurizon/bin/kurizon-launcher",
+            "/app/bin/kurizon-launcher",
         ] {
             assert!(package_managed(Path::new(path)), "{path}");
         }
         for path in [
-            "/home/player/Downloads/Horizon.AppImage",
-            "/usr/local/bin/horizon-launcher",
-            "/usr-backup/horizon-launcher",
-            "/nix/storehouse/horizon-launcher",
-            "/application/horizon-launcher",
-            "/tmp/.mount_Horizon/usr/bin/horizon-launcher",
+            "/home/player/Downloads/Kurizon.AppImage",
+            "/usr/local/bin/kurizon-launcher",
+            "/usr-backup/kurizon-launcher",
+            "/nix/storehouse/kurizon-launcher",
+            "/application/kurizon-launcher",
+            "/tmp/.mount_Kurizon/usr/bin/kurizon-launcher",
         ] {
             assert!(!package_managed(Path::new(path)), "{path}");
         }

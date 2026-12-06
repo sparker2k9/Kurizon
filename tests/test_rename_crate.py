@@ -16,60 +16,60 @@ spec.loader.exec_module(rename)
 class RenameCrateTests(unittest.TestCase):
     def test_manifest_and_crate_paths_change_without_touching_player_paths(self):
         source = '''[package]
-name = "horizon-mods"
+name = "kurizon-mods"
 [dependencies]
-horizon-mods = { path = "../horizon-mods" }
-[dev-dependencies.horizon-mods]
-path = "../crates/horizon-mods"
-# Put files in horizon-mods/ and enable them in horizon-mods.txt.
+kurizon-mods = { path = "../kurizon-mods" }
+[dev-dependencies.kurizon-mods]
+path = "../crates/kurizon-mods"
+# Put files in kurizon-mods/ and enable them in kurizon-mods.txt.
 '''
         expected = '''[package]
-name = "horizon-mod-package"
+name = "kurizon-mod-package"
 [dependencies]
-horizon-mod-package = { path = "../horizon-mod-package" }
-[dev-dependencies.horizon-mod-package]
-path = "../crates/horizon-mod-package"
-# Put files in horizon-mods/ and enable them in horizon-mods.txt.
+kurizon-mod-package = { path = "../kurizon-mod-package" }
+[dev-dependencies.kurizon-mod-package]
+path = "../crates/kurizon-mod-package"
+# Put files in kurizon-mods/ and enable them in kurizon-mods.txt.
 '''
-        self.assertEqual(rename.rewrite("crates/horizon-mods/Cargo.toml", source), expected)
-        self.assertEqual(rename.destination("crates/horizon-mods/tests/file.hmod"),
-                         "crates/horizon-mod-package/tests/file.hmod")
-        self.assertEqual(rename.destination("crates/horizon-mods-other/src/lib.rs"),
-                         "crates/horizon-mods-other/src/lib.rs")
-        self.assertEqual(rename.rewrite("crates/horizon-mod-registry/tests/submit.rs", '../horizon-mods/tests/index'),
-                         '../horizon-mod-package/tests/index')
+        self.assertEqual(rename.rewrite("crates/kurizon-mods/Cargo.toml", source), expected)
+        self.assertEqual(rename.destination("crates/kurizon-mods/tests/file.hmod"),
+                         "crates/kurizon-mod-package/tests/file.hmod")
+        self.assertEqual(rename.destination("crates/kurizon-mods-other/src/lib.rs"),
+                         "crates/kurizon-mods-other/src/lib.rs")
+        self.assertEqual(rename.rewrite("crates/kurizon-mod-registry/tests/submit.rs", '../kurizon-mods/tests/index'),
+                         '../kurizon-mod-package/tests/index')
 
     def test_rust_library_identifiers_and_link_arguments_change(self):
-        source = '''use horizon_mods::{Content, Side};
-mod horizon_mods { fn fixture() {} }
-let link = "horizon_mods={}";
-let module = horizon_mods::Package;
-fn horizon_mods_test_name() {}
-let folder = "horizon-mods";
-let registry = "https://github.com/horizon-rust/horizon-mods";
+        source = '''use kurizon_mods::{Content, Side};
+mod kurizon_mods { fn fixture() {} }
+let link = "kurizon_mods={}";
+let module = kurizon_mods::Package;
+fn kurizon_mods_test_name() {}
+let folder = "kurizon-mods";
+let registry = "https://github.com/kurizon-rust/kurizon-mods";
 '''
-        expected = '''use horizon_mod_package::{Content, Side};
-mod horizon_mod_package { fn fixture() {} }
-let link = "horizon_mod_package={}";
-let module = horizon_mod_package::Package;
-fn horizon_mods_test_name() {}
-let folder = "horizon-mods";
-let registry = "https://github.com/horizon-rust/horizon-mods";
+        expected = '''use kurizon_mod_package::{Content, Side};
+mod kurizon_mod_package { fn fixture() {} }
+let link = "kurizon_mod_package={}";
+let module = kurizon_mod_package::Package;
+fn kurizon_mods_test_name() {}
+let folder = "kurizon-mods";
+let registry = "https://github.com/kurizon-rust/kurizon-mods";
 '''
         self.assertEqual(rename.rewrite("launcher/src/native_mods/prebuilt.rs", source), expected)
 
     def test_generated_manifest_packages_do_not_rename_player_or_negative_strings(self):
         source = '''for name in [
-    "horizon-mods",
+    "kurizon-mods",
 ] { let dependency = path_dep(&format!("../{name}")); }
-let folder = "horizon-mods";
-assert!(!dependencies.contains_key("horizon-mods"));
+let folder = "kurizon-mods";
+assert!(!dependencies.contains_key("kurizon-mods"));
 '''
         expected = '''for name in [
-    "horizon-mod-package",
+    "kurizon-mod-package",
 ] { let dependency = path_dep(&format!("../{name}")); }
-let folder = "horizon-mods";
-assert!(!dependencies.contains_key("horizon-mods"));
+let folder = "kurizon-mods";
+assert!(!dependencies.contains_key("kurizon-mods"));
 '''
         self.assertEqual(rename.rewrite("launcher/src/native_mods/api.rs", source), expected)
         self.assertEqual(rename.rewrite("launcher/src/export.rs", source), source)
@@ -79,30 +79,30 @@ assert!(!dependencies.contains_key("horizon-mods"));
         with TemporaryDirectory() as directory, patch.object(rename, "ROOT", Path(directory)):
             crate = rename.ROOT / rename.OLD_PATH
             crate.mkdir(parents=True)
-            (crate / "Cargo.toml").write_text('[package]\nname = "horizon-mods"\n')
+            (crate / "Cargo.toml").write_text('[package]\nname = "kurizon-mods"\n')
             consumer = rename.ROOT / "consumer.rs"
-            consumer.write_text("use horizon_mods::Manifest;\n")
+            consumer.write_text("use kurizon_mods::Manifest;\n")
             rename.run("git", "init", "-q")
             rename.run("git", "add", "--", rename.OLD_PATH, "consumer.rs")
             rename.run("git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
                        "commit", "-qm", "Baseline")
             rename.run("git", "mv", rename.OLD_PATH, rename.NEW_PATH)
             (rename.ROOT / rename.NEW_PATH / "Cargo.toml").write_text(
-                '[package]\nname = "horizon-mod-package"\n', newline="\n")
+                '[package]\nname = "kurizon-mod-package"\n', newline="\n")
             with self.assertRaisesRegex(AssertionError, "unexpected content change: consumer.rs"):
                 rename.verify("HEAD")
-            consumer.write_text("use horizon_mod_package::Manifest;\n", newline="\n")
+            consumer.write_text("use kurizon_mod_package::Manifest;\n", newline="\n")
             with redirect_stdout(io.StringIO()):
                 rename.verify("HEAD")
 
     def test_book_filters_and_translations_obey_the_boundary(self):
-        source = '{{#include ../../crates/horizon-mods/src/lib.rs}}\n(crates/horizon-mods)\ncrates/horizon-mods/**\n'
-        expected = '{{#include ../../crates/horizon-mod-package/src/lib.rs}}\n(crates/horizon-mod-package)\ncrates/horizon-mod-package/**\n'
+        source = '{{#include ../../crates/kurizon-mods/src/lib.rs}}\n(crates/kurizon-mods)\ncrates/kurizon-mods/**\n'
+        expected = '{{#include ../../crates/kurizon-mod-package/src/lib.rs}}\n(crates/kurizon-mod-package)\ncrates/kurizon-mod-package/**\n'
         self.assertEqual(rename.rewrite("docs/modding/src/reference.md", source), expected)
-        translation = '{"native.mods": "In horizon-mods; internal type horizon_mods::Package"}'
-        self.assertEqual(rename.rewrite("crates/horizon-client/assets/horizon/lang/en_us.json", translation), translation)
-        self.assertEqual(rename.rewrite("roadmap/roadmap.toml", 'dev = "horizon-mods/native/"'),
-                         'dev = "horizon-mods/native/"')
+        translation = '{"native.mods": "In kurizon-mods; internal type kurizon_mods::Package"}'
+        self.assertEqual(rename.rewrite("crates/kurizon-client/assets/kurizon/lang/en_us.json", translation), translation)
+        self.assertEqual(rename.rewrite("roadmap/roadmap.toml", 'dev = "kurizon-mods/native/"'),
+                         'dev = "kurizon-mods/native/"')
 
 
 if __name__ == "__main__":

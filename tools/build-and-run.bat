@@ -9,7 +9,7 @@ if not defined version (
     popd
     exit /b 1
 )
-cargo.exe build --locked --profile fast -p horizon-game --bin horizon-client --target-dir "%checkout%\target"
+cargo.exe build --locked --profile fast -p kurizon-game --bin kurizon-client --target-dir "%checkout%\target"
 set "status=%errorlevel%"
 if not "%status%"=="0" (
     popd
@@ -18,22 +18,22 @@ if not "%status%"=="0" (
 
 rem Keep the checkout pushed until the game exits: for a UNC checkout, pushd maps a
 rem temporary drive that %checkout% points at, and popd would remove it.
-set "scratch=%TEMP%\horizon-dev-%RANDOM%-%RANDOM%"
+set "scratch=%TEMP%\kurizon-dev-%RANDOM%-%RANDOM%"
 mkdir "%scratch%\game" "%scratch%\runtime" || (
     popd
     exit /b 1
 )
 echo Development run: "%scratch%"
-set "HORIZON_HOME=%scratch%\home"
-set "HORIZON_LAUNCHER_HOME=%scratch%\launcher"
-set "HORIZON_LAUNCHER_LOCATION_FILE=%scratch%\launcher-location.json"
-set "HORIZON_LAUNCHER_TRASH=%scratch%\trash"
-set "HORIZON_LAUNCHER_CLIPBOARD=%scratch%\clipboard"
-set "HORIZON_LAUNCHER_DESKTOP=%scratch%\desktop"
-set "HORIZON_LAUNCHER_NO_SELF_UPDATE=1"
-set "HORIZON_NO_AUDIO=1"
-set "HORIZON_TELEMETRY_URL=off"
-set "HORIZON_SESSION_FILE="
+set "KURIZON_HOME=%scratch%\home"
+set "KURIZON_LAUNCHER_HOME=%scratch%\launcher"
+set "KURIZON_LAUNCHER_LOCATION_FILE=%scratch%\launcher-location.json"
+set "KURIZON_LAUNCHER_TRASH=%scratch%\trash"
+set "KURIZON_LAUNCHER_CLIPBOARD=%scratch%\clipboard"
+set "KURIZON_LAUNCHER_DESKTOP=%scratch%\desktop"
+set "KURIZON_LAUNCHER_NO_SELF_UPDATE=1"
+set "KURIZON_NO_AUDIO=1"
+set "KURIZON_TELEMETRY_URL=off"
+set "KURIZON_SESSION_FILE="
 set "XDG_DATA_HOME=%scratch%\data"
 set "XDG_CONFIG_HOME=%scratch%\config"
 set "XDG_CACHE_HOME=%scratch%\cache"
@@ -43,7 +43,7 @@ pushd "%scratch%\game" || (
     popd
     exit /b 1
 )
-"%checkout%\target\fast\horizon-client.exe" --resources "%checkout%\.local\horizon-client\%version%" --game-dir "%scratch%\game" %*
+"%checkout%\target\fast\kurizon-client.exe" --resources "%checkout%\.local\kurizon-client\%version%" --game-dir "%scratch%\game" %*
 set "status=%errorlevel%"
 popd
 popd

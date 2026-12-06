@@ -3,9 +3,9 @@ import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VARIABLE = 'HORIZON_DATAFIX_ROOT'
-# The read-only shared copy of the vanilla data (tools/ci/vanilla-data.sh's HORIZON_SHARED_SOURCE).
-READ_ONLY = Path(os.environ.get('HORIZON_SHARED_SOURCE') or Path.home() / 'code/horizon-parity/shared-local')
+VARIABLE = 'KURIZON_DATAFIX_ROOT'
+# The read-only shared copy of the vanilla data (tools/ci/vanilla-data.sh's KURIZON_SHARED_SOURCE).
+READ_ONLY = Path(os.environ.get('KURIZON_SHARED_SOURCE') or Path.home() / 'code/kurizon-parity/shared-local')
 
 
 def writable_root():

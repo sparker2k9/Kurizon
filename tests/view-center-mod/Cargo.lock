@@ -133,7 +133,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
 
 [[package]]
-name = "horizon-core"
+name = "kurizon-core"
 version = "0.1.0"
 dependencies = [
  "libm",
@@ -143,10 +143,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-game-discovery"
+name = "kurizon-game-discovery"
 version = "0.1.0"
 dependencies = [
- "horizon-mod-source",
+ "kurizon-mod-source",
  "proc-macro2",
  "quote",
  "serde_json",
@@ -154,30 +154,30 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-mod-api"
+name = "kurizon-mod-api"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
  "glam",
- "horizon-core",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
+ "kurizon-core",
+ "kurizon-mod-api-gen",
+ "kurizon-mod-api-macros",
+ "kurizon-mod-runtime",
+ "kurizon-mod-vocab",
  "log",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "horizon-mod-api-gen"
+name = "kurizon-mod-api-gen"
 version = "0.1.0"
 dependencies = [
  "heck",
- "horizon-game-discovery",
- "horizon-mod-point-shape",
- "horizon-mod-source",
- "horizon-mod-surface",
+ "kurizon-game-discovery",
+ "kurizon-mod-point-shape",
+ "kurizon-mod-source",
+ "kurizon-mod-surface",
  "prettyplease",
  "proc-macro2",
  "quote",
@@ -190,17 +190,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-mod-api-macros"
+name = "kurizon-mod-api-macros"
 version = "0.1.0"
 dependencies = [
- "horizon-mod-point-shape",
+ "kurizon-mod-point-shape",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
 ]
 
 [[package]]
-name = "horizon-mod-point-shape"
+name = "kurizon-mod-point-shape"
 version = "0.1.0"
 dependencies = [
  "proc-macro2",
@@ -211,17 +211,17 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-mod-runtime"
+name = "kurizon-mod-runtime"
 version = "0.1.0"
 dependencies = [
- "horizon-core",
+ "kurizon-core",
 ]
 
 [[package]]
-name = "horizon-mod-source"
+name = "kurizon-mod-source"
 version = "0.1.0"
 dependencies = [
- "horizon-mod-surface",
+ "kurizon-mod-surface",
  "proc-macro2",
  "quote",
  "syn 2.0.119",
@@ -229,7 +229,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-mod-surface"
+name = "kurizon-mod-surface"
 version = "0.1.0"
 dependencies = [
  "libc",
@@ -241,15 +241,15 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-mod-vocab"
+name = "kurizon-mod-vocab"
 version = "0.1.0"
 dependencies = [
  "bytemuck",
  "glam",
- "horizon-core",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-runtime",
+ "kurizon-core",
+ "kurizon-mod-api-gen",
+ "kurizon-mod-api-macros",
+ "kurizon-mod-runtime",
  "log",
  "serde",
  "serde_json",
@@ -586,7 +586,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 name = "view-center-fixture"
 version = "0.1.0"
 dependencies = [
- "horizon-mod-api",
+ "kurizon-mod-api",
 ]
 
 [[package]]

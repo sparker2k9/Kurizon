@@ -505,18 +505,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "cargo-horizon-mod"
+name = "cargo-kurizon-mod"
 version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "dunce",
- "horizon-addresses",
- "horizon-mod-package",
- "horizon-mod-source",
- "horizon-mod-surface",
- "horizon-mod-vocab",
- "horizon-port-pack",
- "horizon-release-sign",
+ "kurizon-addresses",
+ "kurizon-mod-package",
+ "kurizon-mod-source",
+ "kurizon-mod-surface",
+ "kurizon-mod-vocab",
+ "kurizon-port-pack",
+ "kurizon-release-sign",
  "libc",
  "ring",
  "rustc-demangle",
@@ -1755,1113 +1755,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "horizon-addresses"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-anticheat"
-version = "0.1.0"
-dependencies = [
- "serde",
- "toml",
-]
-
-[[package]]
-name = "horizon-assets"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "horizon-core",
- "log",
- "miniz_oxide 0.8.9",
- "png",
- "serde",
- "serde_json",
- "zip",
-]
-
-[[package]]
-name = "horizon-bench"
-version = "0.1.0"
-dependencies = [
- "horizon-system",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-bots"
-version = "0.1.0"
-dependencies = [
- "horizon-protocol",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-chat-filter"
-version = "0.1.0"
-dependencies = [
- "horizon-server-files",
- "serde",
- "serde_json",
- "toml",
-]
-
-[[package]]
-name = "horizon-client"
-version = "0.1.0"
-dependencies = [
- "ab_glyph",
- "bytemuck",
- "cap-fs-ext",
- "cap-std",
- "chrono",
- "crc32fast",
- "flate2",
- "fs4",
- "gilrs",
- "glam",
- "horizon-anticheat",
- "horizon-assets",
- "horizon-bench",
- "horizon-chat-filter",
- "horizon-client-core",
- "horizon-client-gameplay",
- "horizon-client-input",
- "horizon-client-lib",
- "horizon-client-render",
- "horizon-command",
- "horizon-core",
- "horizon-cosmetics",
- "horizon-dualsense",
- "horizon-engine-slots",
- "horizon-friends",
- "horizon-game-discovery",
- "horizon-gameplay",
- "horizon-guest-stack",
- "horizon-hooks",
- "horizon-items",
- "horizon-java-properties",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-package",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
- "horizon-mod-wasm",
- "horizon-narrator",
- "horizon-optifine",
- "horizon-perf",
- "horizon-perf-format",
- "horizon-protocol",
- "horizon-server-files",
- "horizon-shader-api",
- "horizon-shaders",
- "horizon-system",
- "horizon-telemetry",
- "horizon-threads",
- "horizon-world",
- "log",
- "naga",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-foundation 0.3.2",
- "png",
- "pollster",
- "rustix 1.1.6",
- "serde",
- "serde_json",
- "sha1",
- "sha2",
- "tempfile",
- "toml",
- "ureq",
- "wat",
- "wgpu",
- "winit",
- "winresource",
- "zip",
-]
-
-[[package]]
-name = "horizon-client-core"
-version = "0.1.0"
-dependencies = [
- "horizon-assets",
- "horizon-core",
- "horizon-world",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-client-gameplay"
-version = "0.1.0"
-dependencies = [
- "glam",
- "horizon-client-lib",
- "horizon-core",
- "horizon-world",
- "log",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-client-input"
-version = "0.1.0"
-dependencies = [
- "arboard",
- "horizon-client-core",
- "horizon-engine-slots",
- "horizon-hooks",
- "horizon-mod-api-macros",
- "horizon-theme",
- "log",
- "png",
- "winit",
-]
-
-[[package]]
-name = "horizon-client-lib"
-version = "0.1.0"
-dependencies = [
- "ab_glyph",
- "bytemuck",
- "cap-fs-ext",
- "cap-std",
- "chrono",
- "crc32fast",
- "dunce",
- "flate2",
- "fs4",
- "getrandom 0.3.4",
- "gilrs",
- "glam",
- "horizon-anticheat",
- "horizon-assets",
- "horizon-bench",
- "horizon-client-core",
- "horizon-client-input",
- "horizon-client-render",
- "horizon-command",
- "horizon-core",
- "horizon-engine-slots",
- "horizon-game-discovery",
- "horizon-guest-stack",
- "horizon-hdr",
- "horizon-hooks",
- "horizon-items",
- "horizon-java-properties",
- "horizon-mcp",
- "horizon-mod-api",
- "horizon-mod-api-macros",
- "horizon-mod-package",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
- "horizon-mod-wasm",
- "horizon-narrator",
- "horizon-optifine",
- "horizon-perf",
- "horizon-perf-format",
- "horizon-protocol",
- "horizon-server-files",
- "horizon-shader-api",
- "horizon-shaders",
- "horizon-telemetry",
- "horizon-theme",
- "horizon-threads",
- "horizon-world",
- "log",
- "miniz_oxide 0.8.9",
- "mio",
- "naga",
- "nix",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-foundation 0.3.2",
- "open",
- "png",
- "pollster",
- "rayon",
- "rustix 1.1.6",
- "same-file",
- "serde",
- "serde_json",
- "sha1",
- "sha2",
- "shlex",
- "smallvec",
- "tempfile",
- "unicode-bidi",
- "ureq",
- "wgpu",
- "windows-sys 0.61.2",
- "winit",
- "xxhash-rust",
- "zip",
-]
-
-[[package]]
-name = "horizon-client-render"
-version = "0.1.0"
-dependencies = [
- "ab_glyph",
- "base64 0.22.1",
- "bytemuck",
- "chrono",
- "cpal",
- "flate2",
- "glam",
- "half",
- "horizon-assets",
- "horizon-client-core",
- "horizon-client-input",
- "horizon-command",
- "horizon-core",
- "horizon-engine-slots",
- "horizon-guest-stack",
- "horizon-hdr",
- "horizon-hooks",
- "horizon-items",
- "horizon-mod-api",
- "horizon-mod-api-macros",
- "horizon-mod-package",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
- "horizon-narrator",
- "horizon-optifine",
- "horizon-perf",
- "horizon-perf-format",
- "horizon-polytone",
- "horizon-protocol",
- "horizon-shader-api",
- "horizon-shaders",
- "horizon-system",
- "horizon-theme",
- "horizon-threads",
- "horizon-world",
- "image-webp",
- "log",
- "lz4_flex",
- "miniz_oxide 0.8.9",
- "naga",
- "png",
- "pollster",
- "rustix 1.1.6",
- "serde",
- "serde_json",
- "sha1",
- "sha2",
- "smallvec",
- "symphonia",
- "tempfile",
- "unicode-bidi",
- "ureq",
- "wgpu",
- "winit",
- "zip",
- "zune-jpeg",
-]
-
-[[package]]
-name = "horizon-command"
-version = "0.1.0"
-dependencies = [
- "horizon-client-core",
- "horizon-core",
- "horizon-items",
- "horizon-protocol",
- "horizon-world",
-]
-
-[[package]]
-name = "horizon-core"
-version = "0.1.0"
-dependencies = [
- "libm",
- "serde",
- "serde_json",
- "unicode_names2",
-]
-
-[[package]]
-name = "horizon-cosmetics"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "glam",
- "horizon-addresses",
- "png",
- "serde",
- "serde_json",
- "ureq",
-]
-
-[[package]]
-name = "horizon-discord"
-version = "0.1.0"
-dependencies = [
- "horizon-platform",
- "log",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-dualsense"
-version = "0.1.0"
-dependencies = [
- "cpal",
- "hidapi",
- "log",
- "windows 0.62.2",
-]
-
-[[package]]
-name = "horizon-engine-slots"
-version = "0.1.0"
-dependencies = [
- "horizon-mod-vocab",
-]
-
-[[package]]
-name = "horizon-friends"
-version = "0.1.0"
-dependencies = [
- "chacha20poly1305",
- "getrandom 0.3.4",
- "hkdf",
- "horizon-addresses",
- "horizon-platform",
- "if-addrs",
- "serde",
- "serde_json",
- "sha2",
- "socket2 0.6.5",
- "spake2",
-]
-
-[[package]]
-name = "horizon-game"
-version = "0.1.0"
-dependencies = [
- "horizon-client",
- "horizon-core",
- "horizon-guest-stack",
- "horizon-mod-host",
- "horizon-mod-package",
- "horizon-protocol",
- "horizon-theme",
- "serde_json",
- "tempfile",
- "winresource",
-]
-
-[[package]]
-name = "horizon-game-discovery"
-version = "0.1.0"
-dependencies = [
- "horizon-mod-source",
- "proc-macro2",
- "quote",
- "serde_json",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "horizon-gameplay"
-version = "0.1.0"
-dependencies = [
- "horizon-assets",
- "horizon-client-core",
- "horizon-client-lib",
- "horizon-command",
- "horizon-core",
- "horizon-engine-slots",
- "horizon-items",
- "horizon-mod-package",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
- "horizon-protocol",
- "horizon-threads",
- "horizon-world",
- "log",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-guest-stack"
-version = "0.1.0"
-dependencies = [
- "libc",
-]
-
-[[package]]
-name = "horizon-hdr"
-version = "0.1.0"
-dependencies = [
- "ash",
- "wayland-backend",
- "wayland-client",
- "wayland-protocols",
- "wgpu",
-]
-
-[[package]]
-name = "horizon-heartbeat"
-version = "0.1.0"
-dependencies = [
- "horizon-platform",
- "horizon-telemetry",
- "log",
-]
-
-[[package]]
-name = "horizon-hooks"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-hot-paths-game"
-version = "0.1.0"
-dependencies = [
- "horizon-client",
- "horizon-guest-stack",
- "horizon-mod-api",
- "horizon-mod-host",
- "horizon-mod-package",
-]
-
-[[package]]
-name = "horizon-internals"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-items"
-version = "0.1.0"
-dependencies = [
- "horizon-client-core",
- "horizon-core",
- "horizon-mod-package",
- "horizon-mod-vocab",
- "horizon-world",
- "log",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-java-properties"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-mcp"
-version = "0.1.0"
-dependencies = [
- "serde_json",
-]
-
-[[package]]
-name = "horizon-mod-api"
-version = "0.1.0"
-dependencies = [
- "bytemuck",
- "glam",
- "horizon-core",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-runtime",
- "horizon-mod-vocab",
- "log",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-mod-api-gen"
-version = "0.1.0"
-dependencies = [
- "heck",
- "horizon-game-discovery",
- "horizon-mod-source",
- "horizon-mod-surface",
- "prettyplease",
- "proc-macro2",
- "quote",
- "serde",
- "serde_json",
- "sha2",
- "syn 2.0.119",
- "tempfile",
- "toml",
- "wit-parser",
-]
-
-[[package]]
-name = "horizon-mod-api-gen-tests"
-version = "0.1.0"
-dependencies = [
- "horizon-client-core",
- "horizon-core",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-runtime",
- "log",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-mod-api-macros"
-version = "0.1.0"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "horizon-mod-deps"
-version = "0.1.0"
-dependencies = [
- "gif",
- "mysql",
- "quinn",
- "redis",
- "rusqlite",
- "rusty-opus",
- "snap",
- "tungstenite",
- "yaml-rust2",
-]
-
-[[package]]
-name = "horizon-mod-dimension-game"
-version = "0.1.0"
-dependencies = [
- "horizon-client",
- "horizon-mod-api",
- "horizon-mod-host",
- "horizon-mod-package",
- "horizon-mod-wasm",
- "log",
- "tempfile",
- "wat",
-]
-
-[[package]]
-name = "horizon-mod-host"
-version = "0.1.0"
-dependencies = [
- "horizon-client",
- "horizon-engine-slots",
- "horizon-guest-stack",
- "horizon-mod-api",
- "horizon-mod-package",
- "horizon-mod-points",
- "horizon-mod-render",
- "horizon-mod-wasm",
- "libloading",
- "log",
- "serde",
- "serde_json",
- "sha2",
-]
-
-[[package]]
-name = "horizon-mod-package"
-version = "0.1.0"
-dependencies = [
- "cap-fs-ext",
- "cap-std",
- "getrandom 0.4.3",
- "horizon-core",
- "horizon-mod-api",
- "horizon-mod-api-macros",
- "horizon-mod-surface",
- "horizon-mod-vocab",
- "horizon-shader-api",
- "libc",
- "log",
- "minisign-verify",
- "os_pipe",
- "png",
- "rustix 1.1.6",
- "semver",
- "serde",
- "serde_json",
- "sha2",
- "socket2 0.6.5",
- "subtle",
- "tar",
- "tempfile",
- "toml",
- "wasmparser 0.261.0",
- "wat",
- "windows-sys 0.61.2",
- "xz4rust",
- "zip",
-]
-
-[[package]]
-name = "horizon-mod-points"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-mod-render"
-version = "0.1.0"
-dependencies = [
- "bytemuck",
- "glam",
- "horizon-client-render",
- "horizon-engine-slots",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "wgpu",
-]
-
-[[package]]
-name = "horizon-mod-runtime"
-version = "0.1.0"
-dependencies = [
- "horizon-core",
-]
-
-[[package]]
-name = "horizon-mod-source"
-version = "0.1.0"
-dependencies = [
- "horizon-mod-surface",
- "proc-macro2",
- "quote",
- "syn 2.0.119",
- "tempfile",
- "toml",
-]
-
-[[package]]
-name = "horizon-mod-surface"
-version = "0.1.0"
-dependencies = [
- "libc",
- "proc-macro2",
- "serde",
- "serde_json",
- "sha2",
- "syn 2.0.119",
-]
-
-[[package]]
-name = "horizon-mod-vocab"
-version = "0.1.0"
-dependencies = [
- "bytemuck",
- "glam",
- "horizon-core",
- "horizon-items",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-runtime",
- "log",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-mod-wasm"
-version = "0.1.0"
-dependencies = [
- "horizon-client-core",
- "horizon-core",
- "horizon-guest-stack",
- "horizon-java-properties",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-api-macros",
- "horizon-mod-package",
- "horizon-mod-runtime",
- "horizon-threads",
- "horizon-world",
- "libc",
- "log",
- "rustix 1.1.6",
- "serde_json",
- "sha2",
- "tempfile",
- "wasmparser 0.261.0",
- "wasmtime",
- "wat",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "horizon-mod-wasm-wire-loopback"
-version = "0.1.0"
-dependencies = [
- "horizon-core",
- "horizon-game-discovery",
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-runtime",
- "horizon-world",
- "log",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-modding-examples"
-version = "0.0.0"
-dependencies = [
- "horizon-mod-api",
-]
-
-[[package]]
-name = "horizon-name-tag"
-version = "0.1.0"
-dependencies = [
- "horizon-hooks",
- "horizon-platform",
-]
-
-[[package]]
-name = "horizon-narrator"
-version = "0.1.0"
-dependencies = [
- "libloading",
- "log",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-foundation 0.3.2",
- "windows 0.62.2",
-]
-
-[[package]]
-name = "horizon-official"
-version = "0.1.0"
-dependencies = [
- "horizon-addresses",
- "horizon-discord",
- "horizon-friends",
- "horizon-game",
- "horizon-heartbeat",
- "horizon-name-tag",
- "horizon-official-servers",
- "horizon-perf-share",
- "horizon-platform",
- "horizon-theme",
- "log",
- "winresource",
-]
-
-[[package]]
-name = "horizon-official-servers"
-version = "0.1.0"
-dependencies = [
- "horizon-addresses",
- "horizon-platform",
- "log",
-]
-
-[[package]]
-name = "horizon-optifine"
-version = "0.1.0"
-dependencies = [
- "horizon-assets",
- "horizon-core",
- "horizon-system",
- "log",
- "regex",
- "zip",
-]
-
-[[package]]
-name = "horizon-perf"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "horizon-bench",
- "horizon-perf-format",
- "horizon-perf-share",
- "prost",
- "regex",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-perf-format"
-version = "0.1.0"
-dependencies = [
- "flate2",
- "prost",
- "prost-build",
- "prost-types",
- "protox",
-]
-
-[[package]]
-name = "horizon-perf-share"
-version = "0.1.0"
-dependencies = [
- "getrandom 0.3.4",
- "horizon-addresses",
- "horizon-platform",
- "log",
- "open",
- "serde",
- "serde_json",
- "ureq",
- "url",
-]
-
-[[package]]
-name = "horizon-platform"
-version = "0.1.0"
-dependencies = [
- "horizon-bench",
- "horizon-core",
- "horizon-guest-stack",
- "horizon-hooks",
- "horizon-java-properties",
- "horizon-mod-api-gen",
- "horizon-mod-package",
- "horizon-perf-format",
- "horizon-prepare",
- "horizon-protocol",
- "horizon-server-files",
- "horizon-system",
- "horizon-world",
-]
-
-[[package]]
-name = "horizon-polytone"
-version = "0.1.0"
-dependencies = [
- "log",
- "regex",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-port-pack"
-version = "0.1.0"
-dependencies = [
- "horizon-mod-api",
- "horizon-mod-api-gen",
- "horizon-mod-package",
- "serde",
- "serde_json",
- "sha1",
- "sha2",
- "toml",
- "ureq",
- "url",
- "zip",
-]
-
-[[package]]
-name = "horizon-port-pack-cli"
-version = "0.1.0"
-dependencies = [
- "horizon-addresses",
- "horizon-port-pack",
-]
-
-[[package]]
-name = "horizon-prepare"
-version = "0.1.0"
-dependencies = [
- "crc32fast",
- "libc",
- "regex",
- "sha1",
- "sha2",
- "zip",
-]
-
-[[package]]
-name = "horizon-protocol"
-version = "0.1.0"
-dependencies = [
- "aes",
- "flate2",
- "getrandom 0.3.4",
- "horizon-core",
- "horizon-mod-runtime",
- "horizon-threads",
- "horizon-world",
- "idna",
- "idna_adapter",
- "ipconfig",
- "log",
- "serde_json",
- "sha1",
- "sha2",
- "socket2 0.5.10",
-]
-
-[[package]]
-name = "horizon-relay"
-version = "0.1.0"
-dependencies = [
- "getrandom 0.3.4",
- "horizon-friends",
- "serde_json",
-]
-
-[[package]]
-name = "horizon-release-sign"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "ring",
-]
-
-[[package]]
-name = "horizon-server"
-version = "0.1.0"
-dependencies = [
- "ab_glyph",
- "base64 0.22.1",
- "chrono",
- "getrandom 0.3.4",
- "horizon-anticheat",
- "horizon-chat-filter",
- "horizon-mcp",
- "horizon-platform",
- "horizon-release-sign",
- "horizon-server-launch",
- "libc",
- "p12-keystore",
- "png",
- "rcgen",
- "rustls",
- "serde",
- "serde_json",
- "sha1",
- "sha2",
- "toml",
- "ureq",
- "windows-sys 0.61.2",
- "zip",
-]
-
-[[package]]
-name = "horizon-server-files"
-version = "0.1.0"
-dependencies = [
- "base64 0.22.1",
- "getrandom 0.3.4",
- "horizon-core",
- "horizon-java-properties",
- "horizon-protocol",
- "horizon-world",
- "log",
- "serde",
- "ureq",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "horizon-server-launch"
-version = "0.1.0"
-dependencies = [
- "dunce",
- "horizon-anticheat",
- "horizon-chat-filter",
- "horizon-core",
- "horizon-platform",
- "horizon-server-files",
- "rustix 1.1.6",
- "serde",
- "toml",
- "toml_edit",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "horizon-shader-api"
-version = "0.1.0"
-dependencies = [
- "bytemuck",
- "naga",
- "png",
- "serde",
- "serde_json",
- "sha2",
- "toml",
- "zip",
-]
-
-[[package]]
-name = "horizon-shaders"
-version = "0.1.0"
-dependencies = [
- "half",
- "horizon-core",
- "naga",
- "png",
- "zip",
-]
-
-[[package]]
-name = "horizon-system"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-telemetry"
-version = "0.1.0"
-dependencies = [
- "getrandom 0.3.4",
- "horizon-addresses",
- "horizon-platform",
- "ruzstd",
- "serde",
- "serde_json",
- "ureq",
-]
-
-[[package]]
-name = "horizon-theme"
-version = "0.1.0"
-
-[[package]]
-name = "horizon-threads"
-version = "0.1.0"
-dependencies = [
- "addr2line",
- "framehop",
- "horizon-guest-stack",
- "libc",
- "libmimalloc-sys",
- "memmap2",
- "mimalloc",
- "object 0.39.1",
- "rustc-demangle",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "horizon-world"
-version = "0.1.0"
-dependencies = [
- "cap-fs-ext",
- "cap-std",
- "flate2",
- "horizon-assets",
- "horizon-core",
- "horizon-threads",
- "indexmap",
- "libm",
- "log",
- "lz4_flex",
- "postcard",
- "rustix 1.1.6",
- "serde",
- "serde_json",
- "sha2",
- "xxhash-rust",
-]
-
-[[package]]
 name = "iana-time-zone"
 version = "0.1.65"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3246,6 +2139,1113 @@ name = "khronos_api"
 version = "3.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e2db585e1d738fc771bf08a151420d3ed193d9d895a36df7f6f8a9456b911ddc"
+
+[[package]]
+name = "kurizon-addresses"
+version = "0.1.0"
+
+[[package]]
+name = "kurizon-anticheat"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "toml",
+]
+
+[[package]]
+name = "kurizon-assets"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "kurizon-core",
+ "log",
+ "miniz_oxide 0.8.9",
+ "png",
+ "serde",
+ "serde_json",
+ "zip",
+]
+
+[[package]]
+name = "kurizon-bench"
+version = "0.1.0"
+dependencies = [
+ "kurizon-system",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-bots"
+version = "0.1.0"
+dependencies = [
+ "kurizon-protocol",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-chat-filter"
+version = "0.1.0"
+dependencies = [
+ "kurizon-server-files",
+ "serde",
+ "serde_json",
+ "toml",
+]
+
+[[package]]
+name = "kurizon-client"
+version = "0.1.0"
+dependencies = [
+ "ab_glyph",
+ "bytemuck",
+ "cap-fs-ext",
+ "cap-std",
+ "chrono",
+ "crc32fast",
+ "flate2",
+ "fs4",
+ "gilrs",
+ "glam",
+ "kurizon-anticheat",
+ "kurizon-assets",
+ "kurizon-bench",
+ "kurizon-chat-filter",
+ "kurizon-client-core",
+ "kurizon-client-gameplay",
+ "kurizon-client-input",
+ "kurizon-client-lib",
+ "kurizon-client-render",
+ "kurizon-command",
+ "kurizon-core",
+ "kurizon-cosmetics",
+ "kurizon-dualsense",
+ "kurizon-engine-slots",
+ "kurizon-friends",
+ "kurizon-game-discovery",
+ "kurizon-gameplay",
+ "kurizon-guest-stack",
+ "kurizon-hooks",
+ "kurizon-items",
+ "kurizon-java-properties",
+ "kurizon-mod-api",
+ "kurizon-mod-api-gen",
+ "kurizon-mod-api-macros",
+ "kurizon-mod-package",
+ "kurizon-mod-runtime",
+ "kurizon-mod-vocab",
+ "kurizon-mod-wasm",
+ "kurizon-narrator",
+ "kurizon-optifine",
+ "kurizon-perf",
+ "kurizon-perf-format",
+ "kurizon-protocol",
+ "kurizon-server-files",
+ "kurizon-shader-api",
+ "kurizon-shaders",
+ "kurizon-system",
+ "kurizon-telemetry",
+ "kurizon-threads",
+ "kurizon-world",
+ "log",
+ "naga",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "png",
+ "pollster",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "tempfile",
+ "toml",
+ "ureq",
+ "wat",
+ "wgpu",
+ "winit",
+ "winresource",
+ "zip",
+]
+
+[[package]]
+name = "kurizon-client-core"
+version = "0.1.0"
+dependencies = [
+ "kurizon-assets",
+ "kurizon-core",
+ "kurizon-world",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-client-gameplay"
+version = "0.1.0"
+dependencies = [
+ "glam",
+ "kurizon-client-lib",
+ "kurizon-core",
+ "kurizon-world",
+ "log",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-client-input"
+version = "0.1.0"
+dependencies = [
+ "arboard",
+ "kurizon-client-core",
+ "kurizon-engine-slots",
+ "kurizon-hooks",
+ "kurizon-mod-api-macros",
+ "kurizon-theme",
+ "log",
+ "png",
+ "winit",
+]
+
+[[package]]
+name = "kurizon-client-lib"
+version = "0.1.0"
+dependencies = [
+ "ab_glyph",
+ "bytemuck",
+ "cap-fs-ext",
+ "cap-std",
+ "chrono",
+ "crc32fast",
+ "dunce",
+ "flate2",
+ "fs4",
+ "getrandom 0.3.4",
+ "gilrs",
+ "glam",
+ "kurizon-anticheat",
+ "kurizon-assets",
+ "kurizon-bench",
+ "kurizon-client-core",
+ "kurizon-client-input",
+ "kurizon-client-render",
+ "kurizon-command",
+ "kurizon-core",
+ "kurizon-engine-slots",
+ "kurizon-game-discovery",
+ "kurizon-guest-stack",
+ "kurizon-hdr",
+ "kurizon-hooks",
+ "kurizon-items",
+ "kurizon-java-properties",
+ "kurizon-mcp",
+ "kurizon-mod-api",
+ "kurizon-mod-api-macros",
+ "kurizon-mod-package",
+ "kurizon-mod-runtime",
+ "kurizon-mod-vocab",
+ "kurizon-mod-wasm",
+ "kurizon-narrator",
+ "kurizon-optifine",
+ "kurizon-perf",
+ "kurizon-perf-format",
+ "kurizon-protocol",
+ "kurizon-server-files",
+ "kurizon-shader-api",
+ "kurizon-shaders",
+ "kurizon-telemetry",
+ "kurizon-theme",
+ "kurizon-threads",
+ "kurizon-world",
+ "log",
+ "miniz_oxide 0.8.9",
+ "mio",
+ "naga",
+ "nix",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "open",
+ "png",
+ "pollster",
+ "rayon",
+ "rustix 1.1.6",
+ "same-file",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "shlex",
+ "smallvec",
+ "tempfile",
+ "unicode-bidi",
+ "ureq",
+ "wgpu",
+ "windows-sys 0.61.2",
+ "winit",
+ "xxhash-rust",
+ "zip",
+]
+
+[[package]]
+name = "kurizon-client-render"
+version = "0.1.0"
+dependencies = [
+ "ab_glyph",
+ "base64 0.22.1",
+ "bytemuck",
+ "chrono",
+ "cpal",
+ "flate2",
+ "glam",
+ "half",
+ "image-webp",
+ "kurizon-assets",
+ "kurizon-client-core",
+ "kurizon-client-input",
+ "kurizon-command",
+ "kurizon-core",
+ "kurizon-engine-slots",
+ "kurizon-guest-stack",
+ "kurizon-hdr",
+ "kurizon-hooks",
+ "kurizon-items",
+ "kurizon-mod-api",
+ "kurizon-mod-api-macros",
+ "kurizon-mod-package",
+ "kurizon-mod-runtime",
+ "kurizon-mod-vocab",
+ "kurizon-narrator",
+ "kurizon-optifine",
+ "kurizon-perf",
+ "kurizon-perf-format",
+ "kurizon-polytone",
+ "kurizon-protocol",
+ "kurizon-shader-api",
+ "kurizon-shaders",
+ "kurizon-system",
+ "kurizon-theme",
+ "kurizon-threads",
+ "kurizon-world",
+ "log",
+ "lz4_flex",
+ "miniz_oxide 0.8.9",
+ "naga",
+ "png",
+ "pollster",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "smallvec",
+ "symphonia",
+ "tempfile",
+ "unicode-bidi",
+ "ureq",
+ "wgpu",
+ "winit",
+ "zip",
+ "zune-jpeg",
+]
+
+[[package]]
+name = "kurizon-command"
+version = "0.1.0"
+dependencies = [
+ "kurizon-client-core",
+ "kurizon-core",
+ "kurizon-items",
+ "kurizon-protocol",
+ "kurizon-world",
+]
+
+[[package]]
+name = "kurizon-core"
+version = "0.1.0"
+dependencies = [
+ "libm",
+ "serde",
+ "serde_json",
+ "unicode_names2",
+]
+
+[[package]]
+name = "kurizon-cosmetics"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "glam",
+ "kurizon-addresses",
+ "png",
+ "serde",
+ "serde_json",
+ "ureq",
+]
+
+[[package]]
+name = "kurizon-discord"
+version = "0.1.0"
+dependencies = [
+ "kurizon-platform",
+ "log",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-dualsense"
+version = "0.1.0"
+dependencies = [
+ "cpal",
+ "hidapi",
+ "log",
+ "windows 0.62.2",
+]
+
+[[package]]
+name = "kurizon-engine-slots"
+version = "0.1.0"
+dependencies = [
+ "kurizon-mod-vocab",
+]
+
+[[package]]
+name = "kurizon-friends"
+version = "0.1.0"
+dependencies = [
+ "chacha20poly1305",
+ "getrandom 0.3.4",
+ "hkdf",
+ "if-addrs",
+ "kurizon-addresses",
+ "kurizon-platform",
+ "serde",
+ "serde_json",
+ "sha2",
+ "socket2 0.6.5",
+ "spake2",
+]
+
+[[package]]
+name = "kurizon-game"
+version = "0.1.0"
+dependencies = [
+ "kurizon-client",
+ "kurizon-core",
+ "kurizon-guest-stack",
+ "kurizon-mod-host",
+ "kurizon-mod-package",
+ "kurizon-protocol",
+ "kurizon-theme",
+ "serde_json",
+ "tempfile",
+ "winresource",
+]
+
+[[package]]
+name = "kurizon-game-discovery"
+version = "0.1.0"
+dependencies = [
+ "kurizon-mod-source",
+ "proc-macro2",
+ "quote",
+ "serde_json",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "kurizon-gameplay"
+version = "0.1.0"
+dependencies = [
+ "kurizon-assets",
+ "kurizon-client-core",
+ "kurizon-client-lib",
+ "kurizon-command",
+ "kurizon-core",
+ "kurizon-engine-slots",
+ "kurizon-items",
+ "kurizon-mod-package",
+ "kurizon-mod-runtime",
+ "kurizon-mod-vocab",
+ "kurizon-protocol",
+ "kurizon-threads",
+ "kurizon-world",
+ "log",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-guest-stack"
+version = "0.1.0"
+dependencies = [
+ "libc",
+]
+
+[[package]]
+name = "kurizon-hdr"
+version = "0.1.0"
+dependencies = [
+ "ash",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
+ "wgpu",
+]
+
+[[package]]
+name = "kurizon-heartbeat"
+version = "0.1.0"
+dependencies = [
+ "kurizon-platform",
+ "kurizon-telemetry",
+ "log",
+]
+
+[[package]]
+name = "kurizon-hooks"
+version = "0.1.0"
+
+[[package]]
+name = "kurizon-hot-paths-game"
+version = "0.1.0"
+dependencies = [
+ "kurizon-client",
+ "kurizon-guest-stack",
+ "kurizon-mod-api",
+ "kurizon-mod-host",
+ "kurizon-mod-package",
+]
+
+[[package]]
+name = "kurizon-internals"
+version = "0.1.0"
+
+[[package]]
+name = "kurizon-items"
+version = "0.1.0"
+dependencies = [
+ "kurizon-client-core",
+ "kurizon-core",
+ "kurizon-mod-package",
+ "kurizon-mod-vocab",
+ "kurizon-world",
+ "log",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-java-properties"
+version = "0.1.0"
+
+[[package]]
+name = "kurizon-mcp"
+version = "0.1.0"
+dependencies = [
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-mod-api"
+version = "0.1.0"
+dependencies = [
+ "bytemuck",
+ "glam",
+ "kurizon-core",
+ "kurizon-mod-api-gen",
+ "kurizon-mod-api-macros",
+ "kurizon-mod-runtime",
+ "kurizon-mod-vocab",
+ "log",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-mod-api-gen"
+version = "0.1.0"
+dependencies = [
+ "heck",
+ "kurizon-game-discovery",
+ "kurizon-mod-source",
+ "kurizon-mod-surface",
+ "prettyplease",
+ "proc-macro2",
+ "quote",
+ "serde",
+ "serde_json",
+ "sha2",
+ "syn 2.0.119",
+ "tempfile",
+ "toml",
+ "wit-parser",
+]
+
+[[package]]
+name = "kurizon-mod-api-gen-tests"
+version = "0.1.0"
+dependencies = [
+ "kurizon-client-core",
+ "kurizon-core",
+ "kurizon-mod-api-gen",
+ "kurizon-mod-api-macros",
+ "kurizon-mod-runtime",
+ "log",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-mod-api-macros"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "kurizon-mod-deps"
+version = "0.1.0"
+dependencies = [
+ "gif",
+ "mysql",
+ "quinn",
+ "redis",
+ "rusqlite",
+ "rusty-opus",
+ "snap",
+ "tungstenite",
+ "yaml-rust2",
+]
+
+[[package]]
+name = "kurizon-mod-dimension-game"
+version = "0.1.0"
+dependencies = [
+ "kurizon-client",
+ "kurizon-mod-api",
+ "kurizon-mod-host",
+ "kurizon-mod-package",
+ "kurizon-mod-wasm",
+ "log",
+ "tempfile",
+ "wat",
+]
+
+[[package]]
+name = "kurizon-mod-host"
+version = "0.1.0"
+dependencies = [
+ "kurizon-client",
+ "kurizon-engine-slots",
+ "kurizon-guest-stack",
+ "kurizon-mod-api",
+ "kurizon-mod-package",
+ "kurizon-mod-points",
+ "kurizon-mod-render",
+ "kurizon-mod-wasm",
+ "libloading",
+ "log",
+ "serde",
+ "serde_json",
+ "sha2",
+]
+
+[[package]]
+name = "kurizon-mod-package"
+version = "0.1.0"
+dependencies = [
+ "cap-fs-ext",
+ "cap-std",
+ "getrandom 0.4.3",
+ "kurizon-core",
+ "kurizon-mod-api",
+ "kurizon-mod-api-macros",
+ "kurizon-mod-surface",
+ "kurizon-mod-vocab",
+ "kurizon-shader-api",
+ "libc",
+ "log",
+ "minisign-verify",
+ "os_pipe",
+ "png",
+ "rustix 1.1.6",
+ "semver",
+ "serde",
+ "serde_json",
+ "sha2",
+ "socket2 0.6.5",
+ "subtle",
+ "tar",
+ "tempfile",
+ "toml",
+ "wasmparser 0.261.0",
+ "wat",
+ "windows-sys 0.61.2",
+ "xz4rust",
+ "zip",
+]
+
+[[package]]
+name = "kurizon-mod-points"
+version = "0.1.0"
+
+[[package]]
+name = "kurizon-mod-render"
+version = "0.1.0"
+dependencies = [
+ "bytemuck",
+ "glam",
+ "kurizon-client-render",
+ "kurizon-engine-slots",
+ "kurizon-mod-api",
+ "kurizon-mod-api-gen",
+ "kurizon-mod-api-macros",
+ "wgpu",
+]
+
+[[package]]
+name = "kurizon-mod-runtime"
+version = "0.1.0"
+dependencies = [
+ "kurizon-core",
+]
+
+[[package]]
+name = "kurizon-mod-source"
+version = "0.1.0"
+dependencies = [
+ "kurizon-mod-surface",
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+ "tempfile",
+ "toml",
+]
+
+[[package]]
+name = "kurizon-mod-surface"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "proc-macro2",
+ "serde",
+ "serde_json",
+ "sha2",
+ "syn 2.0.119",
+]
+
+[[package]]
+name = "kurizon-mod-vocab"
+version = "0.1.0"
+dependencies = [
+ "bytemuck",
+ "glam",
+ "kurizon-core",
+ "kurizon-items",
+ "kurizon-mod-api",
+ "kurizon-mod-api-gen",
+ "kurizon-mod-api-macros",
+ "kurizon-mod-runtime",
+ "log",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-mod-wasm"
+version = "0.1.0"
+dependencies = [
+ "kurizon-client-core",
+ "kurizon-core",
+ "kurizon-guest-stack",
+ "kurizon-java-properties",
+ "kurizon-mod-api",
+ "kurizon-mod-api-gen",
+ "kurizon-mod-api-macros",
+ "kurizon-mod-package",
+ "kurizon-mod-runtime",
+ "kurizon-threads",
+ "kurizon-world",
+ "libc",
+ "log",
+ "rustix 1.1.6",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "wasmparser 0.261.0",
+ "wasmtime",
+ "wat",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "kurizon-mod-wasm-wire-loopback"
+version = "0.1.0"
+dependencies = [
+ "kurizon-core",
+ "kurizon-game-discovery",
+ "kurizon-mod-api",
+ "kurizon-mod-api-gen",
+ "kurizon-mod-runtime",
+ "kurizon-world",
+ "log",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-modding-examples"
+version = "0.0.0"
+dependencies = [
+ "kurizon-mod-api",
+]
+
+[[package]]
+name = "kurizon-name-tag"
+version = "0.1.0"
+dependencies = [
+ "kurizon-hooks",
+ "kurizon-platform",
+]
+
+[[package]]
+name = "kurizon-narrator"
+version = "0.1.0"
+dependencies = [
+ "libloading",
+ "log",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "windows 0.62.2",
+]
+
+[[package]]
+name = "kurizon-official"
+version = "0.1.0"
+dependencies = [
+ "kurizon-addresses",
+ "kurizon-discord",
+ "kurizon-friends",
+ "kurizon-game",
+ "kurizon-heartbeat",
+ "kurizon-name-tag",
+ "kurizon-official-servers",
+ "kurizon-perf-share",
+ "kurizon-platform",
+ "kurizon-theme",
+ "log",
+ "winresource",
+]
+
+[[package]]
+name = "kurizon-official-servers"
+version = "0.1.0"
+dependencies = [
+ "kurizon-addresses",
+ "kurizon-platform",
+ "log",
+]
+
+[[package]]
+name = "kurizon-optifine"
+version = "0.1.0"
+dependencies = [
+ "kurizon-assets",
+ "kurizon-core",
+ "kurizon-system",
+ "log",
+ "regex",
+ "zip",
+]
+
+[[package]]
+name = "kurizon-perf"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "kurizon-bench",
+ "kurizon-perf-format",
+ "kurizon-perf-share",
+ "prost",
+ "regex",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-perf-format"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+ "prost",
+ "prost-build",
+ "prost-types",
+ "protox",
+]
+
+[[package]]
+name = "kurizon-perf-share"
+version = "0.1.0"
+dependencies = [
+ "getrandom 0.3.4",
+ "kurizon-addresses",
+ "kurizon-platform",
+ "log",
+ "open",
+ "serde",
+ "serde_json",
+ "ureq",
+ "url",
+]
+
+[[package]]
+name = "kurizon-platform"
+version = "0.1.0"
+dependencies = [
+ "kurizon-bench",
+ "kurizon-core",
+ "kurizon-guest-stack",
+ "kurizon-hooks",
+ "kurizon-java-properties",
+ "kurizon-mod-api-gen",
+ "kurizon-mod-package",
+ "kurizon-perf-format",
+ "kurizon-prepare",
+ "kurizon-protocol",
+ "kurizon-server-files",
+ "kurizon-system",
+ "kurizon-world",
+]
+
+[[package]]
+name = "kurizon-polytone"
+version = "0.1.0"
+dependencies = [
+ "log",
+ "regex",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-port-pack"
+version = "0.1.0"
+dependencies = [
+ "kurizon-mod-api",
+ "kurizon-mod-api-gen",
+ "kurizon-mod-package",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "toml",
+ "ureq",
+ "url",
+ "zip",
+]
+
+[[package]]
+name = "kurizon-port-pack-cli"
+version = "0.1.0"
+dependencies = [
+ "kurizon-addresses",
+ "kurizon-port-pack",
+]
+
+[[package]]
+name = "kurizon-prepare"
+version = "0.1.0"
+dependencies = [
+ "crc32fast",
+ "libc",
+ "regex",
+ "sha1",
+ "sha2",
+ "zip",
+]
+
+[[package]]
+name = "kurizon-protocol"
+version = "0.1.0"
+dependencies = [
+ "aes",
+ "flate2",
+ "getrandom 0.3.4",
+ "idna",
+ "idna_adapter",
+ "ipconfig",
+ "kurizon-core",
+ "kurizon-mod-runtime",
+ "kurizon-threads",
+ "kurizon-world",
+ "log",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "socket2 0.5.10",
+]
+
+[[package]]
+name = "kurizon-relay"
+version = "0.1.0"
+dependencies = [
+ "getrandom 0.3.4",
+ "kurizon-friends",
+ "serde_json",
+]
+
+[[package]]
+name = "kurizon-release-sign"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "ring",
+]
+
+[[package]]
+name = "kurizon-server"
+version = "0.1.0"
+dependencies = [
+ "ab_glyph",
+ "base64 0.22.1",
+ "chrono",
+ "getrandom 0.3.4",
+ "kurizon-anticheat",
+ "kurizon-chat-filter",
+ "kurizon-mcp",
+ "kurizon-platform",
+ "kurizon-release-sign",
+ "kurizon-server-launch",
+ "libc",
+ "p12-keystore",
+ "png",
+ "rcgen",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "toml",
+ "ureq",
+ "windows-sys 0.61.2",
+ "zip",
+]
+
+[[package]]
+name = "kurizon-server-files"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "getrandom 0.3.4",
+ "kurizon-core",
+ "kurizon-java-properties",
+ "kurizon-protocol",
+ "kurizon-world",
+ "log",
+ "serde",
+ "ureq",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "kurizon-server-launch"
+version = "0.1.0"
+dependencies = [
+ "dunce",
+ "kurizon-anticheat",
+ "kurizon-chat-filter",
+ "kurizon-core",
+ "kurizon-platform",
+ "kurizon-server-files",
+ "rustix 1.1.6",
+ "serde",
+ "toml",
+ "toml_edit",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "kurizon-shader-api"
+version = "0.1.0"
+dependencies = [
+ "bytemuck",
+ "naga",
+ "png",
+ "serde",
+ "serde_json",
+ "sha2",
+ "toml",
+ "zip",
+]
+
+[[package]]
+name = "kurizon-shaders"
+version = "0.1.0"
+dependencies = [
+ "half",
+ "kurizon-core",
+ "naga",
+ "png",
+ "zip",
+]
+
+[[package]]
+name = "kurizon-system"
+version = "0.1.0"
+
+[[package]]
+name = "kurizon-telemetry"
+version = "0.1.0"
+dependencies = [
+ "getrandom 0.3.4",
+ "kurizon-addresses",
+ "kurizon-platform",
+ "ruzstd",
+ "serde",
+ "serde_json",
+ "ureq",
+]
+
+[[package]]
+name = "kurizon-theme"
+version = "0.1.0"
+
+[[package]]
+name = "kurizon-threads"
+version = "0.1.0"
+dependencies = [
+ "addr2line",
+ "framehop",
+ "kurizon-guest-stack",
+ "libc",
+ "libmimalloc-sys",
+ "memmap2",
+ "mimalloc",
+ "object 0.39.1",
+ "rustc-demangle",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "kurizon-world"
+version = "0.1.0"
+dependencies = [
+ "cap-fs-ext",
+ "cap-std",
+ "flate2",
+ "indexmap",
+ "kurizon-assets",
+ "kurizon-core",
+ "kurizon-threads",
+ "libm",
+ "log",
+ "lz4_flex",
+ "postcard",
+ "rustix 1.1.6",
+ "serde",
+ "serde_json",
+ "sha2",
+ "xxhash-rust",
+]
 
 [[package]]
 name = "lazy_static"
@@ -7265,10 +7265,10 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 name = "xtask"
 version = "0.1.0"
 dependencies = [
- "horizon-addresses",
- "horizon-mod-api-gen",
- "horizon-mod-package",
- "horizon-theme",
+ "kurizon-addresses",
+ "kurizon-mod-api-gen",
+ "kurizon-mod-package",
+ "kurizon-theme",
 ]
 
 [[package]]

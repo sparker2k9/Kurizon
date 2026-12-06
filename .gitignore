@@ -14,7 +14,7 @@
 /run/
 /logs/
 /dist/
-/mods/horizon/build/
+/mods/kurizon/build/
 /saves/
 /backups/
 /tools/logs/
@@ -23,17 +23,17 @@
 /options.txt
 /command_history.txt
 /debug-profile.json
-/horizon.txt
-/horizon-graphics.txt
-/horizon-controller.txt
-/horizon-extras.txt
-/horizon-player.txt
+/kurizon.txt
+/kurizon-graphics.txt
+/kurizon-controller.txt
+/kurizon-extras.txt
+/kurizon-player.txt
 /servers.dat
 /screenshots/
-/.horizon-cache/
+/.kurizon-cache/
 # The same cache real-Game tests write, from the crate's own directory.
-/crates/horizon-client/.horizon-cache/
-/crates/horizon-client/horizon-player.txt
+/crates/kurizon-client/.kurizon-cache/
+/crates/kurizon-client/kurizon-player.txt
 /crash-reports/
 /debug/
 
@@ -47,3 +47,7 @@
 
 # Crowdin's export, read by tools/crowdin_import.py: the lang files are the copy that ships.
 /l10n/
+
+# A local server folder: its resources are prepared from the player's own Minecraft (Mojang
+# files), never committed.
+/my-server/

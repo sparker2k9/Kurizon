@@ -1,15 +1,15 @@
 //! Switching what an instance plays (Edit's kinds, the mockup's `InstanceModal` for an existing
-//! instance): Horizon, or Minecraft: Java Edition of one version with or without a loader. Only
+//! instance): Kurizon, or Minecraft: Java Edition of one version with or without a loader. Only
 //! its entry in `instances.json` changes. Its folder, with its worlds, mods and options, is never
 //! touched, and a Java instance's own settings (memory, Java, arguments, window) are put aside
-//! while it plays Horizon, to come back with Java.
+//! while it plays Kurizon, to come back with Java.
 use super::*;
 use crate::loaders::Loader;
 
 /// What an instance plays.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Plays {
-    Horizon,
+    Kurizon,
     Java {
         minecraft: String,
         loader: Option<Loader>,
@@ -20,7 +20,7 @@ impl Plays {
     /// What `instance` plays now.
     pub fn of(instance: &Instance) -> Plays {
         match &instance.java {
-            None => Plays::Horizon,
+            None => Plays::Kurizon,
             Some(j) => Plays::Java {
                 minecraft: j.minecraft.clone(),
                 loader: j.loader.clone(),
@@ -31,7 +31,7 @@ impl Plays {
     /// Change only the game's metadata so the dialog can save it together with the version pin.
     pub fn apply_to(self, meta: &mut Meta) {
         match self {
-            Plays::Horizon => {
+            Plays::Kurizon => {
                 if let Some(java) = meta.java.take() {
                     meta.java_kept = Some(java);
                 }
@@ -49,18 +49,18 @@ impl Plays {
         }
     }
 
-    /// The Minecraft version its worlds are saved by; `horizon` is the one Horizon plays.
-    fn minecraft<'a>(&'a self, horizon: &'a str) -> &'a str {
+    /// The Minecraft version its worlds are saved by; `kurizon` is the one Kurizon plays.
+    fn minecraft<'a>(&'a self, kurizon: &'a str) -> &'a str {
         match self {
-            Plays::Horizon => horizon,
+            Plays::Kurizon => kurizon,
             Plays::Java { minecraft, .. } => minecraft,
         }
     }
 
-    /// Whose mods it loads: Horizon's, a loader's, or none (Vanilla).
+    /// Whose mods it loads: Kurizon's, a loader's, or none (Vanilla).
     fn mods_for(&self) -> Option<(&'static str, &'static str)> {
         match self {
-            Plays::Horizon => Some(("horizon", "Horizon")),
+            Plays::Kurizon => Some(("kurizon", "Kurizon")),
             Plays::Java { loader, .. } => loader.as_ref().map(|l| (l.kind.id(), l.kind.name())),
         }
     }
@@ -68,7 +68,7 @@ impl Plays {
     /// Whether it loads mods made for `id` (a Quilt instance takes Fabric's too).
     fn loads(&self, id: &str) -> bool {
         match (self, self.mods_for()) {
-            (Plays::Horizon, _) => id == "horizon",
+            (Plays::Kurizon, _) => id == "kurizon",
             (_, Some((own, _))) => own == id || (own == "quilt" && id == "fabric"),
             (_, None) => false,
         }
@@ -79,7 +79,7 @@ impl Plays {
 /// player to read before it applies.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Unkept {
-    /// `count` mods made for `made_for` (Horizon, Fabric…), which the new game doesn't load.
+    /// `count` mods made for `made_for` (Kurizon, Fabric…), which the new game doesn't load.
     Mods { count: usize, made_for: String },
     /// `count` mods made for Minecraft `from`: some may not load in `to`.
     ModsVersion {
@@ -96,13 +96,13 @@ pub enum Unkept {
     },
 }
 
-/// What switching `instance` to `to` can't keep. `horizon`: the Minecraft version Horizon plays.
-pub fn unkept(instance: &Instance, to: &Plays, horizon: &str) -> Vec<Unkept> {
+/// What switching `instance` to `to` can't keep. `kurizon`: the Minecraft version Kurizon plays.
+pub fn unkept(instance: &Instance, to: &Plays, kurizon: &str) -> Vec<Unkept> {
     let from = Plays::of(instance);
     let mut out = Vec::new();
-    let (was, now) = (from.minecraft(horizon), to.minecraft(horizon));
+    let (was, now) = (from.minecraft(kurizon), to.minecraft(kurizon));
     if let Some((id, name)) = from.mods_for() {
-        let count = mod_files(&instance.home, id == "horizon");
+        let count = mod_files(&instance.home, id == "kurizon");
         if count > 0 && !to.loads(id) {
             out.push(Unkept::Mods {
                 count,
@@ -127,9 +127,9 @@ pub fn unkept(instance: &Instance, to: &Plays, horizon: &str) -> Vec<Unkept> {
     out
 }
 
-/// The mods in `home`: a Horizon instance's content and native `.hmod` packages, a Java
+/// The mods in `home`: a Kurizon instance's content and native `.hmod` packages, a Java
 /// one's jars, on or off.
-fn mod_files(home: &Path, horizon: bool) -> usize {
+fn mod_files(home: &Path, kurizon: bool) -> usize {
     let count = |dir: &str, ext: &dyn Fn(&str) -> bool| {
         fs::read_dir(home.join(dir)).map_or(0, |d| {
             d.flatten()
@@ -138,7 +138,7 @@ fn mod_files(home: &Path, horizon: bool) -> usize {
                 .count()
         })
     };
-    if horizon {
+    if kurizon {
         count(crate::browser::java::MODS_DIR, &|n| n.ends_with(".hmod"))
             + count(crate::native_mods::INSTALLED, &|n| n.ends_with(".hmod"))
     } else {

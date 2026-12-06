@@ -1,21 +1,21 @@
-//! `horizon-launcher logs`: the end of the game's latest.log, and its newest crash report.
+//! `kurizon-launcher logs`: the end of the game's latest.log, and its newest crash report.
 use std::path::Path;
 use std::process::Command;
 
 fn logs(root: &Path, args: &[&str]) -> (bool, String, String) {
     // Every folder in scratch: startup migrates the launcher's settings before `logs` runs.
-    let out = Command::new(env!("CARGO_BIN_EXE_horizon-launcher"))
+    let out = Command::new(env!("CARGO_BIN_EXE_kurizon-launcher"))
         .arg("logs")
         .args(args)
-        .env("HORIZON_HOME", root.join("game"))
-        .env("HORIZON_LAUNCHER_HOME", root.join("launcher"))
+        .env("KURIZON_HOME", root.join("game"))
+        .env("KURIZON_LAUNCHER_HOME", root.join("launcher"))
         .env("XDG_DATA_HOME", root.join("data"))
         .env("XDG_CONFIG_HOME", root.join("config"))
-        .env("HORIZON_LAUNCHER_TRASH", root.join("trash"))
-        .env("HORIZON_LAUNCHER_CLIPBOARD", root.join("clipboard"))
-        .env("HORIZON_LAUNCHER_DESKTOP", root.join("desktop"))
-        .env("HORIZON_LAUNCHER_NO_SELF_UPDATE", "1")
-        .env("HORIZON_NO_AUDIO", "1")
+        .env("KURIZON_LAUNCHER_TRASH", root.join("trash"))
+        .env("KURIZON_LAUNCHER_CLIPBOARD", root.join("clipboard"))
+        .env("KURIZON_LAUNCHER_DESKTOP", root.join("desktop"))
+        .env("KURIZON_LAUNCHER_NO_SELF_UPDATE", "1")
+        .env("KURIZON_NO_AUDIO", "1")
         .output()
         .unwrap();
     (

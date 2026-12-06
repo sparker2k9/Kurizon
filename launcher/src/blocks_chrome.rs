@@ -128,7 +128,7 @@ impl Launcher {
             )
     }
 
-    /// The sidebar, from the top of the window: the wordmark, Horizon and the imported modpacks,
+    /// The sidebar, from the top of the window: the wordmark, Kurizon and the imported modpacks,
     /// the player's servers, then the launcher's own update, the community links and its version.
     pub(crate) fn sidebar(&mut self, window: &Window, cx: &mut Context<Self>) -> Stateful<Div> {
         let t = self.theme;
@@ -394,7 +394,7 @@ impl Launcher {
                 .child(
                     shell::text(theme::night::TITLE, shell::c(n.ink))
                         .font_family(theme::DISPLAY_FONT)
-                        .child(tr("Horizon Launcher")),
+                        .child(tr("Kurizon Launcher")),
                 )
         });
         shell::sidebar_plate(&t)
@@ -478,7 +478,7 @@ impl Launcher {
                     this.menu_closed_at = Some(event.position);
                     cx.notify();
                 }));
-            let follows = horizon_launcher::nightly::latest_for(
+            let follows = kurizon_launcher::nightly::latest_for(
                 instance.channel,
                 &self.installed,
                 self.settings.selected.as_deref(),

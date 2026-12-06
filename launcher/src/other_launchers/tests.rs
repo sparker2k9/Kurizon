@@ -2,7 +2,7 @@ use super::*;
 use serde_json::json;
 
 fn scratch(name: &str) -> PathBuf {
-    let dir = std::env::temp_dir().join(format!("horizon-other-{name}-{}", std::process::id()));
+    let dir = std::env::temp_dir().join(format!("kurizon-other-{name}-{}", std::process::id()));
     let _ = fs::remove_dir_all(&dir);
     fs::create_dir_all(&dir).unwrap();
     dir
@@ -215,14 +215,14 @@ fn a_profile_naming_a_folder_that_is_no_game_folder_is_left_out() {
     let _ = fs::remove_dir_all(&base);
 }
 
-/// A game folder that holds the new instance's folder (a profile naming the folder Horizon keeps
+/// A game folder that holds the new instance's folder (a profile naming the folder Kurizon keeps
 /// its instances in) copies everything but that: copying it would never end.
 #[test]
 fn copying_leaves_out_the_folder_it_copies_into() {
     let root = scratch("into-itself");
     let game = root.join("game");
     write(&game.join("saves/World/level.dat"), "level");
-    let to = game.join("horizon/instances/new");
+    let to = game.join("kurizon/instances/new");
     let found = Found {
         launcher: OFFICIAL,
         name: "x".into(),
@@ -233,7 +233,7 @@ fn copying_leaves_out_the_folder_it_copies_into() {
     };
     copy_game(&found, &to).unwrap();
     assert!(to.join("saves/World/level.dat").is_file());
-    assert!(!to.join("horizon").exists());
+    assert!(!to.join("kurizon").exists());
     let _ = fs::remove_dir_all(&root);
 }
 
